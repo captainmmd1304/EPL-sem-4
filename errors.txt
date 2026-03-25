@@ -1,0 +1,10 @@
+src/components/layout/Footer.tsx(1,1): error TS6133: 'React' is declared but its value is never read.
+src/components/layout/Footer.tsx(3,10): error TS2305: Module '"lucide-react"' has no exported member 'Instagram'.
+src/components/layout/Footer.tsx(3,21): error TS2305: Module '"lucide-react"' has no exported member 'Twitter'.
+src/components/layout/Footer.tsx(3,30): error TS2305: Module '"lucide-react"' has no exported member 'Facebook'.
+src/components/layout/Navbar.tsx(1,1): error TS6133: 'React' is declared but its value is never read.
+src/pages/InsightsPage.tsx(1,1): error TS6133: 'React' is declared but its value is never read.
+src/pages/MarketplacePage.tsx(1,8): error TS6133: 'React' is declared but its value is never read.
+src/pages/MarketplacePage.tsx(2,10): error TS6133: 'Filter' is declared but its value is never read.
+src/pages/OnboardingPage.tsx(1,8): error TS6133: 'React' is declared but its value is never read.
+src/pages/SellerDashboard.tsx(1,1): error TS6133: 'React' is declared but its value is never read.
