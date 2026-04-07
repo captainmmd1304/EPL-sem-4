@@ -10,6 +10,7 @@ import {
   CheckCircle2,
   AlertCircle
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 const RECENT_ORDERS = [
   { id: 'ORD-8921', product: 'Banarasi Silk Lehenga', customer: 'Riya Singh', date: 'Today, 2:30 PM', status: 'Processing', amount: '₹12,499' },
@@ -19,6 +20,8 @@ const RECENT_ORDERS = [
 ];
 
 const SellerDashboard = () => {
+  const { t } = useTranslation();
+
   return (
     <div className="bg-gray-50 min-h-screen py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -27,14 +30,14 @@ const SellerDashboard = () => {
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
           <div>
             <h1 className="text-3xl font-heading font-bold text-plum-900">Aanya Boutique</h1>
-            <p className="text-gray-500 mt-1">Welcome back, Anjali. Here's what's happening today.</p>
+            <p className="text-gray-500 mt-1">{t('dashboard.welcomeBack')}</p>
           </div>
           <div className="flex gap-3">
             <button className="btn-secondary py-2 px-4 shadow-sm bg-white">
-              View Storefront
+              {t('dashboard.viewStorefront')}
             </button>
             <button className="btn-primary py-2 px-4 shadow-sm flex items-center gap-2">
-              <Plus className="w-4 h-4" /> Add Product
+              <Plus className="w-4 h-4" /> {t('dashboard.addProduct')}
             </button>
           </div>
         </div>
@@ -43,12 +46,20 @@ const SellerDashboard = () => {
         <div className="bg-plum-50 border border-plum-200 rounded-xl p-4 mb-8 flex items-start gap-4">
           <AlertCircle className="w-6 h-6 text-plum-600 shrink-0 mt-0.5" />
           <div className="flex-1">
-            <h3 className="font-semibold text-plum-900">Complete your boutique profile</h3>
-            <p className="text-sm text-plum-800 mt-1">You need to upload your GSTIN and bank details before you can receive payouts.</p>
+            <h3 className="font-semibold text-plum-900">{t('dashboard.completeProfile')}</h3>
+            <p className="text-sm text-plum-800 mt-1">{t('dashboard.completeProfileText')}</p>
           </div>
           <button className="text-sm font-medium text-plum-700 bg-white border border-plum-200 px-4 py-2 rounded-lg hover:bg-plum-100 transition-colors">
-            Complete Setup
+            {t('dashboard.completeSetup')}
           </button>
+        </div>
+
+        <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-8 flex items-start gap-4">
+          <AlertCircle className="w-6 h-6 text-amber-600 shrink-0 mt-0.5" />
+          <div>
+            <h3 className="font-semibold text-amber-900">{t('dashboard.codOpsTitle')}</h3>
+            <p className="text-sm text-amber-800 mt-1">{t('dashboard.codOpsText')}</p>
+          </div>
         </div>
 
         {/* Metrics Grid */}
@@ -62,7 +73,7 @@ const SellerDashboard = () => {
                 <TrendingUp className="w-3 h-3 mr-1" /> 12%
               </span>
             </div>
-            <p className="text-sm text-gray-500 font-medium">Total Revenue (30d)</p>
+            <p className="text-sm text-gray-500 font-medium">{t('dashboard.totalRevenue')}</p>
             <h3 className="text-2xl font-bold text-charcoal-900 mt-1">₹84,500</h3>
           </div>
           
@@ -75,7 +86,7 @@ const SellerDashboard = () => {
                 <TrendingUp className="w-3 h-3 mr-1" /> 5%
               </span>
             </div>
-            <p className="text-sm text-gray-500 font-medium">Total Orders (30d)</p>
+            <p className="text-sm text-gray-500 font-medium">{t('dashboard.totalOrders')}</p>
             <h3 className="text-2xl font-bold text-charcoal-900 mt-1">42</h3>
           </div>
 
@@ -85,7 +96,7 @@ const SellerDashboard = () => {
                 <Package className="w-6 h-6 text-blue-600" />
               </div>
             </div>
-            <p className="text-sm text-gray-500 font-medium">Active Products</p>
+            <p className="text-sm text-gray-500 font-medium">{t('dashboard.activeProducts')}</p>
             <h3 className="text-2xl font-bold text-charcoal-900 mt-1">128</h3>
           </div>
 
@@ -97,7 +108,7 @@ const SellerDashboard = () => {
                   <Wallet className="w-6 h-6 text-plum-600 group-hover:text-gold-400 transition-colors" />
                 </div>
               </div>
-              <p className="text-sm text-gray-500 font-medium group-hover:text-plum-200 transition-colors">Next Payout (Tomorrow)</p>
+              <p className="text-sm text-gray-500 font-medium group-hover:text-plum-200 transition-colors">{t('dashboard.nextPayout')}</p>
               <h3 className="text-2xl font-bold text-charcoal-900 mt-1 group-hover:text-white transition-colors">₹12,450</h3>
             </div>
           </div>
@@ -107,19 +118,19 @@ const SellerDashboard = () => {
           {/* Recent Orders List */}
           <div className="lg:col-span-2 card">
             <div className="p-6 border-b border-gray-100 flex justify-between items-center">
-              <h2 className="text-lg font-bold text-charcoal-900">Recent Orders</h2>
+              <h2 className="text-lg font-bold text-charcoal-900">{t('dashboard.recentOrders')}</h2>
               <button className="text-sm text-plum-700 font-medium hover:underline flex items-center">
-                View all <ChevronRight className="w-4 h-4 ml-1" />
+                {t('dashboard.viewAll')} <ChevronRight className="w-4 h-4 ml-1" />
               </button>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-sm text-left">
                 <thead className="bg-gray-50/50 text-gray-500 font-medium">
                   <tr>
-                    <th className="px-6 py-4 font-medium">Order</th>
-                    <th className="px-6 py-4 font-medium">Product</th>
-                    <th className="px-6 py-4 font-medium">Status</th>
-                    <th className="px-6 py-4 font-medium">Amount</th>
+                    <th className="px-6 py-4 font-medium">{t('dashboard.order')}</th>
+                    <th className="px-6 py-4 font-medium">{t('dashboard.product')}</th>
+                    <th className="px-6 py-4 font-medium">{t('dashboard.status')}</th>
+                    <th className="px-6 py-4 font-medium">{t('dashboard.amount')}</th>
                     <th className="px-6 py-4 font-medium"></th>
                   </tr>
                 </thead>
@@ -142,7 +153,7 @@ const SellerDashboard = () => {
                         }`}>
                           {order.status === 'Delivered' && <CheckCircle2 className="w-3 h-3 mr-1" />}
                           {order.status === 'Processing' && <Clock className="w-3 h-3 mr-1" />}
-                          {order.status}
+                          {order.status === 'Delivered' ? t('dashboard.delivered') : order.status === 'Shipped' ? t('dashboard.shipped') : t('dashboard.processing')}
                         </span>
                       </td>
                       <td className="px-6 py-4 font-medium text-charcoal-900">
@@ -163,18 +174,18 @@ const SellerDashboard = () => {
           {/* Quick Actions & Low Stock */}
           <div className="space-y-6">
             <div className="card p-6 bg-plum-900 text-white">
-              <h2 className="text-lg font-bold mb-2">BoutiqueKart Insights</h2>
+              <h2 className="text-lg font-bold mb-2">{t('dashboard.insightsTitle')}</h2>
               <p className="text-plum-200 text-sm mb-6 leading-relaxed">
-                Lehengas in <span className="text-white font-semibold">Wine</span> and <span className="text-white font-semibold">Deep Plum</span> colors are trending up 24% this week in Delhi NCR. Consider boosting your ads for these.
+                {t('dashboard.insightsText')}
               </p>
               <button className="w-full bg-white text-plum-900 font-semibold py-2.5 rounded-lg hover:bg-gray-100 transition-colors text-sm">
-                View detailed insight
+                {t('dashboard.detailedInsight')}
               </button>
             </div>
 
             <div className="card p-6">
               <h2 className="text-lg font-bold text-charcoal-900 mb-4 flex items-center justify-between">
-                Low Stock Alerts
+                {t('dashboard.lowStock')}
                 <span className="bg-rose-100 text-rose-700 text-xs px-2 py-1 rounded-full font-bold">3</span>
               </h2>
               <div className="space-y-4">
@@ -186,13 +197,13 @@ const SellerDashboard = () => {
                   <div key={i} className="flex justify-between items-center text-sm">
                     <span className="text-charcoal-800 font-medium">{item.name}</span>
                     <span className={`font-bold ${item.stock === 0 ? 'text-rose-600' : 'text-amber-600'}`}>
-                      {item.stock} left
+                      {item.stock} {t('dashboard.left')}
                     </span>
                   </div>
                 ))}
               </div>
               <button className="w-full mt-6 text-sm text-plum-700 font-medium hover:text-plum-800 transition-colors border border-plum-200 py-2 rounded-lg hover:bg-plum-50">
-                Manage Inventory
+                {t('dashboard.manageInventory')}
               </button>
             </div>
           </div>

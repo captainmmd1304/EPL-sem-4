@@ -1,7 +1,10 @@
 import { Link } from 'react-router-dom';
 import { Mail } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 const Footer = () => {
+  const { t } = useTranslation();
+
   return (
     <footer className="bg-charcoal-900 border-t border-charcoal-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
@@ -14,7 +17,7 @@ const Footer = () => {
               </span>
             </Link>
             <p className="text-gray-400 text-sm leading-relaxed max-w-xs">
-              Empowering India's independent boutiques, home-based fashion businesses, and ethical fashion creators.
+              {t('footer.tagline')}
             </p>
             <div className="flex space-x-5 mt-8">
               <a href="#" className="text-gray-400 hover:text-gold-400 transition-colors">
@@ -33,31 +36,32 @@ const Footer = () => {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold tracking-wider text-white uppercase mb-4">Shop</h3>
+            <h3 className="text-sm font-semibold tracking-wider text-white uppercase mb-4">{t('footer.shop')}</h3>
             <ul className="space-y-4">
-              <li><Link to="/marketplace" className="text-sm text-gray-400 hover:text-white transition-colors">All Categories</Link></li>
-              <li><Link to="/marketplace" className="text-sm text-gray-400 hover:text-white transition-colors">Ethnic Wear</Link></li>
-              <li><Link to="/marketplace" className="text-sm text-gray-400 hover:text-white transition-colors">Jewelry</Link></li>
-              <li><Link to="/marketplace" className="text-sm text-gray-400 hover:text-white transition-colors">Home Decór</Link></li>
+              <li><Link to="/marketplace" className="text-sm text-gray-400 hover:text-white transition-colors">{t('footer.allCategories')}</Link></li>
+              <li><Link to="/marketplace" className="text-sm text-gray-400 hover:text-white transition-colors">{t('footer.ethnicWear')}</Link></li>
+              <li><Link to="/marketplace" className="text-sm text-gray-400 hover:text-white transition-colors">{t('footer.jewelry')}</Link></li>
+              <li><Link to="/marketplace" className="text-sm text-gray-400 hover:text-white transition-colors">{t('footer.homeDecor')}</Link></li>
             </ul>
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold tracking-wider text-white uppercase mb-4">Sell</h3>
+            <h3 className="text-sm font-semibold tracking-wider text-white uppercase mb-4">{t('footer.sell')}</h3>
             <ul className="space-y-4">
-              <li><Link to="/seller/onboarding" className="text-sm text-gray-400 hover:text-white transition-colors">Open a Boutique</Link></li>
-              <li><Link to="/seller/dashboard" className="text-sm text-gray-400 hover:text-white transition-colors">Seller Dashboard</Link></li>
-              <li><Link to="/seller/insights" className="text-sm text-gray-400 hover:text-white transition-colors">Seller Handbook</Link></li>
-              <li><a href="#" className="text-sm text-gray-400 hover:text-white transition-colors">Community Forum</a></li>
+              <li><Link to="/seller/onboarding" className="text-sm text-gray-400 hover:text-white transition-colors">{t('footer.openBoutique')}</Link></li>
+              <li><Link to="/seller/dashboard" className="text-sm text-gray-400 hover:text-white transition-colors">{t('footer.sellerDashboard')}</Link></li>
+              <li><Link to="/seller/insights" className="text-sm text-gray-400 hover:text-white transition-colors">{t('footer.sellerHandbook')}</Link></li>
+              <li><a href="#" className="text-sm text-gray-400 hover:text-white transition-colors">{t('footer.communityForum')}</a></li>
             </ul>
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold tracking-wider text-white uppercase mb-4">Support</h3>
+            <h3 className="text-sm font-semibold tracking-wider text-white uppercase mb-4">{t('footer.support')}</h3>
             <ul className="space-y-4">
-              <li><a href="#" className="text-sm text-gray-400 hover:text-white transition-colors">Help Center</a></li>
-              <li><a href="#" className="text-sm text-gray-400 hover:text-white transition-colors">Shipping & Returns</a></li>
-              <li><a href="#" className="text-sm text-gray-400 hover:text-white transition-colors">Trust & Safety</a></li>
+              <li><a href="#" className="text-sm text-gray-400 hover:text-white transition-colors">{t('footer.helpCenter')}</a></li>
+              <li><a href="#" className="text-sm text-gray-400 hover:text-white transition-colors">{t('footer.shippingReturns')}</a></li>
+              <li><a href="#" className="text-sm text-gray-400 hover:text-white transition-colors">{t('footer.trustSafety')}</a></li>
+              <li><a href="#" className="text-sm text-gray-400 hover:text-white transition-colors">{t('footer.codPolicy')}</a></li>
               <li>
                 <a href="mailto:hello@boutiquekart.in" className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors mt-2">
                   <Mail className="w-4 h-4" />
@@ -65,16 +69,22 @@ const Footer = () => {
                 </a>
               </li>
             </ul>
+            <div className="mt-5 rounded-xl border border-charcoal-700 bg-charcoal-800/50 p-3 text-xs text-gray-400 space-y-1">
+              <p className="font-semibold text-gray-300">{t('footer.codPolicy')}</p>
+              <p>{t('footer.codPolicyLine1')}</p>
+              <p>{t('footer.codPolicyLine2')}</p>
+              <p>{t('footer.codPolicyLine3')}</p>
+            </div>
           </div>
         </div>
         
         <div className="mt-16 pt-8 border-t border-charcoal-800 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm text-gray-500">
-            &copy; {new Date().getFullYear()} BoutiqueKart India. All rights reserved.
+            &copy; {new Date().getFullYear()} BoutiqueKart India. {t('footer.rightsReserved')}
           </p>
           <div className="flex space-x-6 text-sm text-gray-500">
-            <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
+            <a href="#" className="hover:text-white transition-colors">{t('footer.privacyPolicy')}</a>
+            <a href="#" className="hover:text-white transition-colors">{t('footer.termsOfService')}</a>
           </div>
         </div>
       </div>
